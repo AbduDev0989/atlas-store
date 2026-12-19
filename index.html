@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS — Streetwear cut from Margilan ikat</title>
+  <meta name="description" content="Hoodies, jackets and tees made with hand-dyed ikat silk from Margilan, Uzbekistan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shared SVG: ikat patterns, fray filter and garment shapes -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="ikat" width="120" height="80" patternUnits="userSpaceOnUse">
+        <rect width="120" height="80" fill="#2D2A8C"/>
+        <path d="M0 40 30 0 60 40 30 80z" fill="#C81D6B"/>
+        <path d="M60 40 90 0 120 40 90 80z" fill="#F2B705"/>
+        <path d="M14 40 30 18 46 40 30 62z" fill="#fff"/>
+        <path d="M74 40 90 18 106 40 90 62z" fill="#0E7C5A"/>
+        <path d="M24 40 30 31 36 40 30 49z" fill="#2D2A8C"/>
+        <path d="M84 40 90 31 96 40 90 49z" fill="#F2B705"/>
+        <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="120 0" dur="6s" repeatCount="indefinite"/>
+      </pattern>
+      <pattern id="ikat-band" width="24" height="16" patternUnits="userSpaceOnUse">
+        <rect width="24" height="16" fill="#2D2A8C"/>
+        <path d="M0 8 6 0 12 8 6 16z" fill="#C81D6B"/>
+        <path d="M12 8 18 0 24 8 18 16z" fill="#F2B705"/>
+        <path d="M3 8 6 4 9 8 6 12z" fill="#fff"/>
+      </pattern>
+      <!-- Frayed, slightly blurred edges like real ikat threads -->
+      <filter id="fray" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9 0.02" numOctaves="2" seed="4"/>
+        <feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="announce" aria-label="Announcements">
+    <div class="announce-track">
+      <p>Free delivery across Uzbekistan over $150</p><p>New drop: winter chapan jackets</p><p>Every piece uses silk dyed by hand in Margilan</p><p>Returns within 30 days</p>
+      <p aria-hidden="true">Free delivery across Uzbekistan over $150</p><p aria-hidden="true">New drop: winter chapan jackets</p><p aria-hidden="true">Every piece uses silk dyed by hand in Margilan</p><p aria-hidden="true">Returns within 30 days</p>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a href="#" class="logo">ATLAS</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#craft">How it's made</a>
+    </nav>
+    <button class="bag-btn" id="bagBtn" aria-label="Open bag">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>Bag</span><span class="bag-count" id="bagCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <svg class="hero-word" viewBox="0 0 1000 340" role="img" aria-label="ATLAS">
+        <text x="500" y="305" text-anchor="middle" textLength="920" lengthAdjust="spacingAndGlyphs" fill="url(#ikat)" filter="url(#fray)">ATLAS</text>
+      </svg>
+      <div class="hero-bottom">
+        <p class="hero-lead">Streetwear cut from ikat silk, the cloth Margilan weavers have dyed by hand for four hundred years.</p>
+        <a href="#shop" class="btn btn-black">Shop the winter drop</a>
+      </div>
+    </section>
+
+    <section class="shop" id="shop">
+      <div class="shop-head">
+        <h2>Winter drop</h2>
+        <div class="filters" role="group" aria-label="Filter products">
+          <button class="chip is-active" data-filter="all">All</button>
+          <button class="chip" data-filter="tops">Tops</button>
+          <button class="chip" data-filter="outerwear">Outerwear</button>
+          <button class="chip" data-filter="bottoms">Bottoms</button>
+          <button class="chip" data-filter="accessories">Accessories</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="craft" id="craft">
+      <h2>One jacket, three workshops</h2>
+      <ol class="craft-steps">
+        <li><figure class="c-photo"><img src="https://images.unsplash.com/photo-1748141951488-9c9fb9603daf?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Ikat silk with a repeating diamond pattern" loading="lazy"></figure><span class="c-n">1</span><h3>Tied and dyed</h3><p>Threads are bound in bundles and dipped in dye, colour by colour. The bindings make the pattern before anything is woven.</p></li>
+        <li><figure class="c-photo"><img src="https://images.unsplash.com/photo-1707978932202-751b08324daf?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Wooden loom in a Margilan weaving workshop" loading="lazy"></figure><span class="c-n">2</span><h3>Woven in Margilan</h3><p>The Yodgorlik factory weaves the dyed threads on wooden looms. The blurred edges you see are the threads shifting slightly.</p></li>
+        <li><figure class="c-photo"><img src="https://images.unsplash.com/photo-1768478701507-24b1c8de2df0?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Model wearing an ATLAS ikat tunic and wide trousers" loading="lazy"></figure><span class="c-n">3</span><h3>Cut in Tashkent</h3><p>Our studio in Yunusobod cuts each piece so the pattern lines up across the seams, then sews it to order.</p></li>
+      </ol>
+    </section>
+
+    <section class="news">
+      <h2>Get the next drop first</h2>
+      <form class="news-form" id="newsForm" novalidate>
+        <label for="email" class="sr-only">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+        <button class="btn btn-black" type="submit">Subscribe</button>
+      </form>
+      <p class="news-msg" id="newsMsg" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="f-logo">ATLAS</p>
+    <p>Studio: Yunusobod 4, Tashkent</p>
+    <p class="f-copy">© 2026 ATLAS. Portfolio project.</p>
+  </footer>
+
+  <!-- Bag drawer -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
+    <header class="drawer-head">
+      <h2>Your bag</h2>
+      <button class="icon-btn" id="closeBag" aria-label="Close bag">×</button>
+    </header>
+    <div class="ship-progress">
+      <p id="shipText"></p>
+      <div class="ship-bar"><span id="shipFill"></span></div>
+    </div>
+    <ul class="bag-list" id="bagList"></ul>
+    <footer class="drawer-foot">
+      <div class="subtotal"><span>Subtotal</span><strong id="subtotal">$0</strong></div>
+      <button class="btn btn-black btn-block" id="checkoutBtn">Check out</button>
+    </footer>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
