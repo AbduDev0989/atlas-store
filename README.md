@@ -1,5 +1,7 @@
 # ATLAS — Ikat streetwear store
 
+**🔗 Live demo:** [https://abdudev0989.github.io/atlas-store/](https://abdudev0989.github.io/atlas-store/)
+
 E-commerce front end for a clothing brand that uses hand-dyed ikat silk from Margilan.
 
 ## Features
